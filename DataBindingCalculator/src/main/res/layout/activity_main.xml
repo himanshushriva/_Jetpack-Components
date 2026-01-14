@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="mainActivity"
+            type="com.example.databindingcalculator.using_mutablelivedata.MainActivity" />
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".using_mutablelivedata.MainActivity">
+
+        <EditText
+            android:id="@+id/editText1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="50dp"
+            android:inputType="number"
+            android:text="@={mainActivity.num1}"
+            app:layout_constraintBottom_toTopOf="@+id/editText2" />
+
+        <EditText
+            android:id="@+id/editText2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="50dp"
+            android:inputType="number"
+            android:text="@={mainActivity.num2}"
+            app:layout_constraintBottom_toTopOf="@+id/tvSum" />
+
+        <TextView
+            android:id="@+id/tvSum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{String.valueOf(mainActivity.sum)}"
+
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+        <!--android:text="@{mainActivity.sum}"
+            android:text="@{String.valueOf(mainActivity.sum)}"
+            android:text='@{`${mainActivity.sum}`}'
+        How both works the same?-->
+
+        <!--android:text="@{mainActivity.add(mainActivity.num1, mainActivity.num2)}"-->
+        <!--android:text="@{mainActivity.add()}"-->
+
+        <!--android:onSuggestionClick="Total of Both Numbers"-->
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
